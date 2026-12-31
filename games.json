@@ -1,22 +1,23 @@
-"games": [
-  {
-    "game_id": "wuwa",
-    "game_name": "Wuthering Waves",
-    "reset_hour_msk": 6
-  },
-  {
-    "game_id": "zzz",
-    "game_name": "Zenless Zone Zero",
-    "reset_hour_msk": 6
-  },
-  {
-  "game_id": "endfield",
-  "game_name": "Arknights: Endfield",
-  "reset_hour_msk": 12
-}
-],
+{
+  "games": [
+    {
+      "game_id": "wuwa",
+      "game_name": "Wuthering Waves",
+      "reset_hour_msk": 6
+    },
+    {
+      "game_id": "zzz",
+      "game_name": "Zenless Zone Zero",
+      "reset_hour_msk": 6
+    },
+    {
+      "game_id": "endfield",
+      "game_name": "Arknights: Endfield",
+      "reset_hour_msk": 12
+    }
+  ],
   "endgame": [
-  {
+    {
       "game_id": "wuwa",
       "mode_name": "Tower of Adversity",
       "next_reset": "2027-01-04T03:00:00Z",
@@ -35,11 +36,11 @@
       "timezone": "UTC"
     },
     {
-  "game_id": "endfield",
-  "mode_name": "Echoes of War",
-  "next_reset": "2027-01-06T16:59:00Z",
-  "timezone": "UTC"
-},
+      "game_id": "endfield",
+      "mode_name": "Echoes of War",
+      "next_reset": "2027-01-06T16:59:00Z",
+      "timezone": "UTC"
+    },
     {
       "game_id": "zzz",
       "mode_name": "Название режима",

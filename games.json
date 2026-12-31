@@ -1,6 +1,28 @@
 
 {
   "schema_version": 1,
-  "games": [],
-  "endgame": []
+  "games": [
+    {
+      "game_id": "wuwa",
+      "game_name": "Wuthering Waves"
+    },
+    {
+      "game_id": "zzz",
+      "game_name": "Zenless Zone Zero"
+    }
+  ],
+  "endgame": [
+    {
+      "game_id": "wuwa",
+      "mode_name": "Название режима",
+      "next_reset": "2027-01-05T05:00:00Z",
+      "timezone": "UTC"
+    },
+    {
+      "game_id": "zzz",
+      "mode_name": "Название режима",
+      "next_reset": "2027-01-06T04:00:00Z",
+      "timezone": "UTC"
+    }
+  ]
 }

@@ -11,10 +11,22 @@
   }
 ],
   "endgame": [
+  {
+      "game_id": "wuwa",
+      "mode_name": "Tower of Adversity",
+      "next_reset": "2027-01-04T03:00:00Z",
+      "timezone": "UTC"
+    },
     {
       "game_id": "wuwa",
-      "mode_name": "Название режима",
-      "next_reset": "2027-01-05T05:00:00Z",
+      "mode_name": "Whimpering Wastes",
+      "next_reset": "2027-01-18T03:00:00Z",
+      "timezone": "UTC"
+    },
+    {
+      "game_id": "wuwa",
+      "mode_name": "Endstate Matrix",
+      "next_reset": "2027-02-01T19:59:00Z",
       "timezone": "UTC"
     },
     {

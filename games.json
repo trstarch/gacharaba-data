@@ -1,16 +1,15 @@
-
-{
-  "schema_version": 1,
-  "games": [
-    {
-      "game_id": "wuwa",
-      "game_name": "Wuthering Waves"
-    },
-    {
-      "game_id": "zzz",
-      "game_name": "Zenless Zone Zero"
-    }
-  ],
+"games": [
+  {
+    "game_id": "wuwa",
+    "game_name": "Wuthering Waves",
+    "reset_hour_msk": 6
+  },
+  {
+    "game_id": "zzz",
+    "game_name": "Zenless Zone Zero",
+    "reset_hour_msk": 6
+  }
+],
   "endgame": [
     {
       "game_id": "wuwa",

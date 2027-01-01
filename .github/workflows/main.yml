@@ -1,86 +1,186 @@
 
-name: Promo Search Test
+name: Gacharaba Promo Search
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: promo-search
+  cancel-in-progress: false
 
 jobs:
   search:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Install libraries
         run: pip install ddgs requests beautifulsoup4
 
-      - name: Find and extract promo codes
+      - name: Search promo codes
         run: |
           python - <<'PY'
+          import json
+          import re
+          import time
+          import requests
+          from datetime import datetime, timezone
+          from pathlib import Path
           from ddgs import DDGS
           from bs4 import BeautifulSoup
-          import requests
-          import re
 
-          game = "Petit Planet"
-          urls = set()
-          codes = {}
+          now = datetime.now(timezone.utc).isoformat()
+          games = json.loads(
+              Path("games.json").read_text(encoding="utf-8-sig")
+          )["games"]
 
-          for query in [
-              f"{game} актуальные промокоды",
-              f"{game} redeem codes"
-          ]:
-              try:
-                  results = DDGS(timeout=20).text(
-                      query, backend="auto", max_results=10
-                  )
-                  for result in results:
-                      if result.get("href"):
-                          urls.add(result["href"])
-              except Exception as e:
-                  print("SEARCH ERROR:", e)
+          path = Path("promocodes.json")
+          old = {}
+          if path.exists():
+              old = json.loads(
+                  path.read_text(encoding="utf-8")
+              ).get("games", {})
 
-          for url in sorted(urls):
-              print("\nSOURCE:", url)
-              try:
-                  response = requests.get(
-                      url,
-                      headers={"User-Agent": "Mozilla/5.0"},
-                      timeout=20
-                  )
-                  response.raise_for_status()
-                  soup = BeautifulSoup(response.text, "html.parser")
+          output = {"updated_at": now, "games": {}}
 
-                  for tag in soup(["script", "style", "nav", "footer", "header"]):
-                      tag.decompose()
+          for game in games:
+              gid = game["game_id"]
+              name = game["game_name"]
+              print("\nGAME:", name, flush=True)
 
-                  text = soup.get_text(" ", strip=True)
-                  candidates = set(re.findall(
-                      r"\b[A-Z0-9]{6,30}\b", text
-                  ))
+              urls = set()
+              found = {}
+              errors = []
 
-                  for code in sorted(candidates):
-                      if not any(c.isalpha() for c in code):
-                          continue
-                      if not any(c.isdigit() for c in code):
-                          continue
-                      codes.setdefault(code, set()).add(url)
-                      print("CANDIDATE:", code)
+              queries = [
+                  f"{name} актуальные промокоды",
+                  f"{name} active redeem codes"
+              ]
 
-              except Exception as e:
-                  print("PAGE ERROR:", e)
+              for query in queries:
+                  for backend in ["auto", "brave", "yahoo"]:
+                      try:
+                          results = list(DDGS(timeout=15).text(
+                              query,
+                              backend=backend,
+                              max_results=8
+                          ))
+                          for result in results:
+                              url = result.get("href", "")
+                              if url.startswith(("https://", "http://")):
+                                  urls.add(url)
+                          if results:
+                              break
+                      except Exception as e:
+                          errors.append(str(e))
+                      time.sleep(1)
 
-          print("\n=== RESULTS ===")
-          for code, sources in sorted(
-              codes.items(),
-              key=lambda item: -len(item[1])
-          ):
-              print(code, "| Sources:", len(sources))
+              for url in sorted(urls):
+                  try:
+                      response = requests.get(
+                          url,
+                          headers={"User-Agent": "Mozilla/5.0"},
+                          timeout=15
+                      )
+                      response.raise_for_status()
+                      soup = BeautifulSoup(
+                          response.text, "html.parser"
+                      )
 
-          print("TOTAL CANDIDATES:", len(codes))
+                      for tag in soup([
+                          "script", "style", "nav",
+                          "footer", "header", "aside"
+                      ]):
+                          tag.decompose()
 
-          if not codes:
-              raise RuntimeError("No code candidates extracted")
+                      for tag in soup.find_all([
+                          "li", "tr", "p", "code", "strong"
+                      ]):
+                          text = tag.get_text(" ", strip=True)
+                          if not text or len(text) > 500:
+                              continue
+
+                          if re.search(
+                              r"expired|invalid|просроч|ист[её]к|нерабоч",
+                              text, re.I
+                          ):
+                              continue
+
+                          for code in re.findall(
+                              r"\b[A-Z0-9]{6,30}\b", text
+                          ):
+                              if not any(c.isalpha() for c in code):
+                                  continue
+                              if not any(c.isdigit() for c in code):
+                                  continue
+
+                              item = found.setdefault(code, {
+                                  "code": code,
+                                  "sources": [],
+                                  "status": "unverified",
+                                  "last_seen": now
+                              })
+
+                              if url not in item["sources"]:
+                                  item["sources"].append(url)
+
+                  except Exception as e:
+                      errors.append(f"{url}: {e}")
+
+              codes = sorted(
+                  found.values(),
+                  key=lambda x: (-len(x["sources"]), x["code"])
+              )
+
+              if codes:
+                  output["games"][gid] = {
+                      "game_name": name,
+                      "updated_at": now,
+                      "status": "ok",
+                      "codes": codes
+                  }
+              elif gid in old:
+                  output["games"][gid] = {
+                      **old[gid],
+                      "status": "stale"
+                  }
+              else:
+                  output["games"][gid] = {
+                      "game_name": name,
+                      "status": "no_results",
+                      "codes": []
+                  }
+
+              print("SOURCES:", len(urls))
+              print("CODES:", len(codes))
+              for item in codes:
+                  print(item["code"], len(item["sources"]))
+              for error in errors:
+                  print("ERROR:", error)
+
+              time.sleep(2)
+
+          path.write_text(
+              json.dumps(output, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
           PY
+
+      - name: Save promo codes
+        run: |
+          git config user.name "gacharaba-bot"
+          git config user.email "gacharaba-bot@users.noreply.github.com"
+          git add promocodes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update promo codes"
+            git push
+          fi
 

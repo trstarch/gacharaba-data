@@ -12,45 +12,75 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Install search library
-        run: pip install ddgs
+      - name: Install libraries
+        run: pip install ddgs requests beautifulsoup4
 
-      - name: Search promo codes
+      - name: Find and extract promo codes
         run: |
           python - <<'PY'
           from ddgs import DDGS
+          from bs4 import BeautifulSoup
+          import requests
+          import re
 
-          queries = [
-              "Petit Planet redeem codes",
-              "Petit Planet актуальные промокоды"
-          ]
+          game = "Petit Planet"
+          urls = set()
+          codes = {}
 
-          found = False
+          for query in [
+              f"{game} актуальные промокоды",
+              f"{game} redeem codes"
+          ]:
+              try:
+                  results = DDGS(timeout=20).text(
+                      query, backend="auto", max_results=10
+                  )
+                  for result in results:
+                      if result.get("href"):
+                          urls.add(result["href"])
+              except Exception as e:
+                  print("SEARCH ERROR:", e)
 
-          for backend in ["bing", "brave", "duckduckgo", "yahoo", "auto"]:
-              for query in queries:
-                  print(f"\nENGINE: {backend}")
-                  print(f"QUERY: {query}")
+          for url in sorted(urls):
+              print("\nSOURCE:", url)
+              try:
+                  response = requests.get(
+                      url,
+                      headers={"User-Agent": "Mozilla/5.0"},
+                      timeout=20
+                  )
+                  response.raise_for_status()
+                  soup = BeautifulSoup(response.text, "html.parser")
 
-                  try:
-                      results = list(DDGS(timeout=20).text(
-                          query,
-                          backend=backend,
-                          max_results=5
-                      ))
+                  for tag in soup(["script", "style", "nav", "footer", "header"]):
+                      tag.decompose()
 
-                      for result in results:
-                          print(result.get("title", ""))
-                          print(result.get("href", ""))
-                          print(result.get("body", ""))
-                          print("-" * 40)
+                  text = soup.get_text(" ", strip=True)
+                  candidates = set(re.findall(
+                      r"\b[A-Z0-9]{6,30}\b", text
+                  ))
 
-                      if results:
-                          found = True
+                  for code in sorted(candidates):
+                      if not any(c.isalpha() for c in code):
+                          continue
+                      if not any(c.isdigit() for c in code):
+                          continue
+                      codes.setdefault(code, set()).add(url)
+                      print("CANDIDATE:", code)
 
-                  except Exception as e:
-                      print(f"ERROR: {e}")
+              except Exception as e:
+                  print("PAGE ERROR:", e)
 
-          if not found:
-              raise RuntimeError("All search engines failed")
+          print("\n=== RESULTS ===")
+          for code, sources in sorted(
+              codes.items(),
+              key=lambda item: -len(item[1])
+          ):
+              print(code, "| Sources:", len(sources))
+
+          print("TOTAL CANDIDATES:", len(codes))
+
+          if not codes:
+              raise RuntimeError("No code candidates extracted")
           PY
+

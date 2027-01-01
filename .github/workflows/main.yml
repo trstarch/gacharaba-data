@@ -1,10 +1,9 @@
-
 name: Gacharaba Promo Search
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '17 * * * *'
 
 permissions:
   contents: write
@@ -17,161 +16,360 @@ jobs:
   search:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install libraries
-        run: pip install ddgs requests beautifulsoup4
+        run: pip install ddgs requests lxml
 
-      - name: Search promo codes
+      - name: Search and filter promo codes
         run: |
           python - <<'PY'
           import json
           import re
           import time
-          import requests
-          from datetime import datetime, timezone
+          from collections import defaultdict
+          from datetime import datetime, timezone, timedelta
           from pathlib import Path
-          from ddgs import DDGS
-          from bs4 import BeautifulSoup
+          from urllib.parse import urlsplit, urlunsplit
 
-          now = datetime.now(timezone.utc).isoformat()
-          games = json.loads(
-              Path("games.json").read_text(encoding="utf-8-sig")
-          )["games"]
+          from lxml import html
 
-          path = Path("promocodes.json")
-          old = {}
-          if path.exists():
-              old = json.loads(
-                  path.read_text(encoding="utf-8")
-              ).get("games", {})
+          NOW = datetime.now(timezone.utc)
+          STAMP = NOW.isoformat()
+          VERSION = 2
+          NEG = re.compile(r"\b(?:expired|inactive|invalid|unavailable|not\s+(?:active|working|valid))\b|просроч|ист[её]к|не\s*действ|нерабоч|устарев|закончил[ао]?сь|недейств|истекш|неактуальн|новые", re.I)
+          POS = re.compile(r"\b(?:active|working|valid|current|available|latest|new)\b|рабочи|действующ|актуальн", re.I)
+          CODE_WORD = re.compile(r"\b(?:codes?|coupons?)\b|промокод|купоны?|подарочн.*код|коды|кодов", re.I)
+          OTHER = re.compile(r"how to|where to|faq|how can|redeem(?:ing)? instructions|как\s+(?:ввести|активировать|получить|использовать)|где\s+(?:ввести|активировать|найти)|инструкц|награды за", re.I)
+          NO_CODES = re.compile(r"\b(?:no (?:currently )?(?:active|working|valid|available) codes|none at the moment)\b|(?:нет|пока нет)\s+(?:действующ|рабочи|актуальн)[а-яё]*\s+(?:промокод|код)|(?:действующ|рабочи|актуальн)[а-яё]*\s+(?:промокод|код)[а-яё]*\s+(?:нет|отсутствуют)", re.I)
+          TOKEN = re.compile(r"[A-Z0-9][A-Z0-9_-]{4,39}")
+          STOP = set("ACTIVE WORKING EXPIRED INVALID REWARDS REWARD REDEEM VALID CODES CODE STATUS UNKNOWN UPDATE UPDATED NEW NEWCODE EXAMPLE GLOBAL SERVER REGION BONUS GUIDE JANUARY FEBRUARY MARCH APRIL JUNE JULY AUGUST SEPTEMBER OCTOBER NOVEMBER DECEMBER MONDAY TUESDAY WEDNESDAY THURSDAY FRIDAY SATURDAY SUNDAY LOGIN AVAILABLE UNLIMITED FOREVER LIMITED GENSHIN ARKNIGHTS ENDFIELD PETIT PLANET WUTHERING HONKAI ANANTA SILVER PALACE".split())
+          MONTHS = {}
+          for i, names in enumerate([
+              "january jan январь января янв", "february feb февраль февраля фев",
+              "march mar март марта мар", "april apr апрель апреля апр",
+              "may май мая", "june jun июнь июня июн", "july jul июль июля июл",
+              "august aug август августа авг", "september sep sept сентябрь сентября сен",
+              "october oct октябрь октября окт", "november nov ноябрь ноября ноя",
+              "december dec декабрь декабря дек"
+          ], 1):
+              for name in names.split():
+                  MONTHS[name] = i
+          DATE_RX = re.compile(r"\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b|\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b|\b(\d{1,2})\s+([a-zа-яё]+)\.?\s+(20\d{2})\b|\b([a-zа-яё]+)\.?\s+(\d{1,2}),?\s+(20\d{2})\b", re.I)
+          EXP_WORD = re.compile(r"expir(?:es|y|ation)|valid until|ends? (?:at|on)|действует до|срок действия|истекает|активен до|до\s+\d", re.I)
+          BLOCKS = {"li", "tr", "p", "dt", "dd"}
+          HEADS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 
-          output = {"updated_at": now, "games": {}}
+          def compact(value):
+              return "".join(ch for ch in value.casefold() if ch.isalnum())
 
-          for game in games:
-              gid = game["game_id"]
-              name = game["game_name"]
-              print("\nGAME:", name, flush=True)
+          def clean_text(node):
+              return " ".join(node.text_content().split())
 
-              urls = set()
-              found = {}
-              errors = []
+          def url_key(value):
+              try:
+                  p = urlsplit(value)
+                  if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password:
+                      return ""
+                  return urlunsplit((p.scheme, p.netloc, p.path.rstrip("/"), p.query, ""))
+              except ValueError:
+                  return ""
 
-              queries = [
-                  f"{name} актуальные промокоды",
-                  f"{name} active redeem codes"
-              ]
+          def domain(url):
+              return (urlsplit(url).hostname or "").removeprefix("www.")
 
-              for query in queries:
-                  for backend in ["auto", "brave", "yahoo"]:
-                      try:
-                          results = list(DDGS(timeout=15).text(
-                              query,
-                              backend=backend,
-                              max_results=8
-                          ))
-                          for result in results:
-                              url = result.get("href", "")
-                              if url.startswith(("https://", "http://")):
-                                  urls.add(url)
-                          if results:
-                              break
-                      except Exception as e:
-                          errors.append(str(e))
-                      time.sleep(1)
+          def relevant(title, name, all_names):
+              t, n = compact(title), compact(name)
+              if not n or n not in t:
+                  return False
+              # Arknights and Arknights: Endfield are separate games.
+              return not any(n != compact(other) and n in compact(other)
+                             and compact(other) in t for other in all_names)
 
-              for url in sorted(urls):
-                  try:
-                      response = requests.get(
-                          url,
-                          headers={"User-Agent": "Mozilla/5.0"},
-                          timeout=15
-                      )
-                      response.raise_for_status()
-                      soup = BeautifulSoup(
-                          response.text, "html.parser"
-                      )
+          def valid_code(value):
+              return bool(TOKEN.fullmatch(value) and re.search("[A-Z]", value)
+                          and value not in STOP
+                          and (any(ch.isdigit() for ch in value) or len(value) >= 5))
 
-                      for tag in soup([
-                          "script", "style", "nav",
-                          "footer", "header", "aside"
-                      ]):
-                          tag.decompose()
+          def normalize_token(value):
+              value = value.strip().strip(" `*\"'«»")
+              return value if valid_code(value) else None
 
-                      for tag in soup.find_all([
-                          "li", "tr", "p", "code", "strong"
-                      ]):
-                          text = tag.get_text(" ", strip=True)
-                          if not text or len(text) > 500:
-                              continue
-
-                          if re.search(
-                              r"expired|invalid|просроч|ист[её]к|нерабоч",
-                              text, re.I
-                          ):
-                              continue
-
-                          for code in re.findall(
-                              r"\b[A-Z0-9]{6,30}\b", text
-                          ):
-                              if not any(c.isalpha() for c in code):
-                                  continue
-                              if not any(c.isdigit() for c in code):
-                                  continue
-
-                              item = found.setdefault(code, {
-                                  "code": code,
-                                  "sources": [],
-                                  "status": "unverified",
-                                  "last_seen": now
-                              })
-
-                              if url not in item["sources"]:
-                                  item["sources"].append(url)
-
-                  except Exception as e:
-                      errors.append(f"{url}: {e}")
-
-              codes = sorted(
-                  found.values(),
-                  key=lambda x: (-len(x["sources"]), x["code"])
-              )
-
-              if codes:
-                  output["games"][gid] = {
-                      "game_name": name,
-                      "updated_at": now,
-                      "status": "ok",
-                      "codes": codes
-                  }
-              elif gid in old:
-                  output["games"][gid] = {
-                      **old[gid],
-                      "status": "stale"
-                  }
+          def expiry_from(text):
+              # Only explicit dates with year, in expiry context or a dedicated expiry column.
+              if not text:
+                  return None
+              m = DATE_RX.search(text)
+              if not m:
+                  return None
+              g = m.groups()
+              if g[0]:
+                  y, mo, d = map(int, g[:3])
+              elif g[3]:
+                  d, mo, y = map(int, g[3:6])
+              elif g[6]:
+                  d, mo, y = int(g[6]), MONTHS.get(g[7].lower()), int(g[8])
               else:
+                  d, mo, y = int(g[10]), MONTHS.get(g[9].lower()), int(g[11])
+              if not mo:
+                  return None
+              try:
+                  return datetime(y, mo, d, 23, 59, 59, tzinfo=timezone.utc)
+              except ValueError:
+                  return None
+
+          def classify_heading(text):
+              if OTHER.search(text):
+                  return "other"
+              if NEG.search(text):
+                  return "expired"
+              if NO_CODES.search(text):
+                  return "empty"
+              if CODE_WORD.search(text) and POS.search(text):
+                  return "active"
+              if CODE_WORD.search(text):
+                  return "unknown"
+              return None
+
+          def candidates(row, cells):
+              # Table: use the code column or, if unknown, the first non-numbered cell.
+              # Lists: use only the leading code or explicitly formatted code, never every token.
+              if cells:
+                  first = cells[0]
+                  if first.isdigit() and len(cells) > 1:
+                      first = cells[1]
+                  token = normalize_token(first)
+                  if token:
+                      return {token}
+                  text = first
+              else:
+                  text = clean_text(row)
+              stripped = re.sub(r"^\s*(?:(?:NEW|НОВЫЙ|Промокод|Code)\s*[:–—-]?\s+)", "", text, flags=re.I)
+              stripped = re.sub(r"^\s*\d+[.)]\s*", "", stripped)
+              stripped = stripped.lstrip("•*- \"'«`")
+              match = re.match(r"([A-Z0-9][A-Z0-9_-]{4,39})(?=$|\s*[:–—|=]|\s*\(|\s+-\s+|\s+\b(?:for|gives|new)\b)", stripped)
+              if match and valid_code(match.group(1)):
+                  return {match.group(1)}
+              if not cells:
+                  # Pick an exact formatted token only at the beginning of a row.
+                  for el in row.xpath(".//code|.//strong|.//b|.//kbd"):
+                      value = clean_text(el)
+                      code = normalize_token(value)
+                      if code and stripped.startswith(value):
+                          return {code}
+              return set()
+
+          def parse_page(data, title, name, all_names):
+              doc = html.fromstring(data, parser=html.HTMLParser(encoding="utf-8"))
+              html_title = " ".join(doc.xpath("//title/text()") + doc.xpath("//h1//text()"))
+              if not relevant(html_title or title, name, all_names):
+                  return {}, set(), False, False
+              for el in doc.xpath("//script|//style|//nav|//footer|//header|//aside|//form|//noscript|//svg"):
+                  el.drop_tree()
+              roots = doc.xpath("//article")
+              root = max(roots, key=lambda x: len(x.text_content()), default=None)
+              if root is None:
+                  roots = doc.xpath("//main")
+                  root = roots[0] if roots else doc
+              found = {}
+              expired = set()
+              recognized = False
+              empty = False
+              stack = []
+              table_columns = {}
+              for el in root.iter():
+                  tag = el.tag
+                  if not isinstance(tag, str):
+                      continue
+                  if tag in HEADS:
+                      level = int(tag[1])
+                      heading = clean_text(el)
+                      while stack and stack[-1][0] >= level:
+                          stack.pop()
+                      state = classify_heading(heading)
+                      if stack and stack[-1][1] == "expired":
+                          state = "expired"
+                      if state is None:
+                          # A nested subheading inherits its relevant parent section.
+                          state = stack[-1][1] if stack else "unknown"
+                      stack.append((level, state))
+                      recognized |= state == "active"
+                      empty |= state == "empty"
+                      continue
+                  if tag not in BLOCKS:
+                      continue
+                  if any(a.tag in BLOCKS for a in el.iterancestors() if a is not root):
+                      continue
+                  text = clean_text(el)
+                  if not text or len(text) > 600:
+                      continue
+                  state = stack[-1][1] if stack else "unknown"
+                  if NO_CODES.search(text) and state not in ("expired", "other"):
+                      empty = True
+                      recognized = True
+                      continue
+                  is_expired = state == "expired" or bool(NEG.search(text))
+                  if el.xpath(".//del|.//s|.//strike"):
+                      is_expired = True
+                  cells = [clean_text(c) for c in el.xpath("./td|./th")] if tag == "tr" else []
+                  expiry_match = EXP_WORD.search(text)
+                  expiry_text = text[expiry_match.end():] if expiry_match else ""
+                  code_cells = cells
+                  # Some sites mix active and expired codes in a single table with explicit statuses.
+                  table = next(el.iterancestors("table"), None) if tag == "tr" else None
+                  if table is not None:
+                      if el.xpath("./th"):
+                          labels = [x.casefold() for x in cells]
+                          table_columns[table] = (
+                              next((i for i, t in enumerate(labels) if CODE_WORD.search(t)), None),
+                              next((i for i, t in enumerate(labels) if re.search(r"status|статус", t)), None),
+                              next((i for i, t in enumerate(labels) if EXP_WORD.search(t) or re.search(r"срок|до какого|expiry", t)), None),
+                          )
+                          continue
+                      ci, si, ei = table_columns.get(table, (None, None, None))
+                      if ci is not None and ci < len(cells):
+                          code_cells = [cells[ci]]
+                      if si is not None and si < len(cells):
+                          if NEG.search(cells[si]):
+                              is_expired = True
+                          elif POS.search(cells[si]) and state != "expired":
+                              state = "active"
+                      if ei is not None and ei < len(cells):
+                          expiry_text = cells[ei]
+                  if state not in ("active", "expired") and not is_expired:
+                      continue
+                  codes = candidates(el, code_cells)
+                  exp = expiry_from(expiry_text)
+                  if exp and exp <= NOW:
+                      is_expired = True
+                  if is_expired:
+                      expired.update(codes)
+                      continue
+                  if state != "active":
+                      continue
+                  recognized = True
+                  for code in codes:
+                      current = found.get(code)
+                      if current is None or exp and (not current or exp < current):
+                          found[code] = exp
+              for code in expired:
+                  found.pop(code, None)
+              return found, expired, recognized, empty
+
+          def eligible_cached(item):
+              if item.get("status") != "listed":
+                  return False
+              try:
+                  value = item.get("expires_at")
+                  if value and datetime.fromisoformat(value.replace("Z", "+00:00")) <= NOW:
+                      return False
+              except (ValueError, TypeError):
+                  return False
+              return True
+
+          def main():
+              import requests
+              from ddgs import DDGS
+              games = json.loads(Path("games.json").read_text(encoding="utf-8-sig"))["games"]
+              all_names = [g["game_name"] for g in games]
+              path = Path("promocodes.json")
+              old = {}
+              if path.exists():
+                  previous = json.loads(path.read_text(encoding="utf-8"))
+                  if previous.get("schema_version") == VERSION:
+                      old = previous.get("games", {})
+              output = {"schema_version": VERSION, "updated_at": STAMP, "games": {}}
+              session = requests.Session()
+              session.headers["User-Agent"] = "Mozilla/5.0"
+              for game in games:
+                  gid, name = game["game_id"], game["game_name"]
+                  print("\nGAME:", name, flush=True)
+                  urls, errors = {}, []
+                  found, expired = defaultdict(dict), set()
+                  recognized_sources = 0
+                  empty_sources = 0
+                  for query in [f"{name} актуальные промокоды", f"{name} active redeem codes"]:
+                      for backend in ["auto", "brave", "yahoo"]:
+                          try:
+                              results = list(DDGS(timeout=15).text(query, backend=backend, max_results=8))
+                              before = len(urls)
+                              for result in results:
+                                  url = url_key(result.get("href", ""))
+                                  title = result.get("title", "")
+                                  if url and relevant(title, name, all_names) and CODE_WORD.search(title):
+                                      urls.setdefault(url, title)
+                              if len(urls) > before or before and results:
+                                  break
+                          except Exception as e:
+                              errors.append(f"{backend}: {e}")
+                          time.sleep(1)
+                  for url, title in list(urls.items())[:16]:
+                      try:
+                          response = session.get(url, timeout=(6, 12))
+                          response.raise_for_status()
+                          source = url_key(response.url) or url
+                          active, dead, recognized, explicit_empty = parse_page(response.content, title, name, all_names)
+                          recognized_sources += bool(recognized)
+                          empty_sources += bool(explicit_empty)
+                          expired.update(dead)
+                          for code, exp in active.items():
+                              host = domain(source)
+                              old_entry = found[code].get(host)
+                              if old_entry is None or exp and (old_entry[1] is None or exp < old_entry[1]):
+                                  found[code][host] = (source, exp)
+                          print("PAGE", source, "ACTIVE", len(active), "EXPIRED", len(dead), "RECOGNIZED", recognized, flush=True)
+                      except Exception as e:
+                          errors.append(f"{url}: {e}")
+                  codes = []
+                  for code, sources in found.items():
+                      # Conservative: withhold conflicting entries when another source explicitly marks them expired.
+                      if code in expired:
+                          continue
+                      dates = [entry[1] for entry in sources.values() if entry[1]]
+                      exp = min(dates) if dates else None
+                      if exp and exp <= NOW:
+                          continue
+                      codes.append({
+                          "code": code, "sources": sorted(entry[0] for entry in sources.values()),
+                          "status": "listed", "last_seen": STAMP,
+                          "expires_at": exp.isoformat() if exp else None,
+                          "expiry_day_only": bool(exp)
+                      })
+                  codes.sort(key=lambda x: (-len(x["sources"]), x["code"]))
+                  status = "ok" if codes else "no_results"
+                  updated_at = STAMP
+                  if not codes and not empty_sources:
+                      cached = [c for c in old.get(gid, {}).get("codes", [])
+                                if c.get("code") not in expired and eligible_cached(c)]
+                      if cached:
+                          codes = cached
+                          status = "stale"
+                          updated_at = old[gid].get("updated_at", STAMP)
+                  if not codes and empty_sources:
+                      status = "no_active_codes"
+                  elif not codes and not recognized_sources:
+                      status = "error" if not urls or errors else "no_results"
                   output["games"][gid] = {
-                      "game_name": name,
-                      "status": "no_results",
-                      "codes": []
+                      "game_name": name, "updated_at": updated_at, "checked_at": STAMP,
+                      "status": status, "codes": codes,
+                      "sources_found": len(urls), "sources_recognized": recognized_sources,
+                      "withheld_conflicts": len(set(found) & expired),
+                      "errors": errors[:20]
                   }
+                  print("RESULT", gid, status, "CODES", len(codes), "SOURCES", len(urls), flush=True)
+                  for error in errors:
+                      print("ERROR", error, flush=True)
+                  time.sleep(2)
+              temp = path.with_suffix(".tmp")
+              temp.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+              temp.replace(path)
 
-              print("SOURCES:", len(urls))
-              print("CODES:", len(codes))
-              for item in codes:
-                  print(item["code"], len(item["sources"]))
-              for error in errors:
-                  print("ERROR:", error)
-
-              time.sleep(2)
-
-          path.write_text(
-              json.dumps(output, ensure_ascii=False, indent=2),
-              encoding="utf-8"
-          )
+          if __name__ == "__main__":
+              main()
           PY
 
       - name: Save promo codes
@@ -180,7 +378,7 @@ jobs:
           git config user.email "gacharaba-bot@users.noreply.github.com"
           git add promocodes.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update promo codes"
-            git push
+            git commit -m "Update filtered promo codes"
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
-

@@ -20,6 +20,38 @@
           "url": "https://mobalytics.gg/wuthering-waves/tier-list",
           "lang": "en"
         }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/wuthering-waves/characters",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/wuwa/builds",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Команды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/wuthering-waves/team-tier-list",
+              "lang": "en"
+            },
+            {
+              "name": "Mobalytics",
+              "url": "https://mobalytics.gg/wuthering-waves/teams",
+              "lang": "en"
+            }
+          ]
+        }
       ]
     },
     {
@@ -41,6 +73,33 @@
           "name": "Wotpack",
           "url": "https://wotpack.ru/personazhi-zenless-zone-zero-tir-list-luchshih-geroev/",
           "lang": "ru"
+        }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/zenless/characters",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/zzz/builds",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Команды",
+          "links": [
+            {
+              "name": "Mobalytics",
+              "url": "https://mobalytics.gg/zzz/teams",
+              "lang": "en"
+            }
+          ]
         }
       ]
     },
@@ -69,6 +128,38 @@
           "url": "https://www.arknights.gg/endfield/tier-list",
           "lang": "en"
         }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/arknights-endfield/characters",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/endfield/builds",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Команды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/arknights-endfield/team-tier-list",
+              "lang": "en"
+            },
+            {
+              "name": "Mobalytics",
+              "url": "https://mobalytics.gg/arknights-endfield/teams",
+              "lang": "en"
+            }
+          ]
+        }
       ]
     },
     {
@@ -90,6 +181,38 @@
           "name": "Wotpack",
           "url": "https://wotpack.ru/genshin-Impact-top-20-luchshih-Personazhej/",
           "lang": "ru"
+        }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды",
+          "links": [
+            {
+              "name": "KeqingMains",
+              "url": "https://keqingmains.com/",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/genshin/builds",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Команды",
+          "links": [
+            {
+              "name": "Genshin Guides",
+              "url": "https://genshinguides.com/en/teams/",
+              "lang": "en"
+            },
+            {
+              "name": "Genshin.IM",
+              "url": "https://genshin.im/endgame-teams",
+              "lang": "en"
+            }
+          ]
         }
       ]
     },
@@ -113,6 +236,33 @@
           "url": "https://wotpack.ru/luchshie-personazhi-honkai-star-rail-tir-list-geroev-1-0/",
           "lang": "ru"
         }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/star-rail/characters",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/hsr/builds",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Команды",
+          "links": [
+            {
+              "name": "Mobalytics",
+              "url": "https://mobalytics.gg/honkai-star-rail/teams",
+              "lang": "en"
+            }
+          ]
+        }
       ]
     },
     {
@@ -135,6 +285,38 @@
           "url": "https://www.ntebuild.com/tier-list",
           "lang": "en"
         }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды",
+          "links": [
+            {
+              "name": "NTEBuild",
+              "url": "https://www.ntebuild.com/guides",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/nte/builds",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Команды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/neverness-to-everness/team-tier-list",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/nte/guides/best-teams",
+              "lang": "ru"
+            }
+          ]
+        }
       ]
     },
     {
@@ -152,6 +334,33 @@
           "url": "https://gachafans.com/ru/arknights/tier-lists",
           "lang": "ru"
         }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды оперативников",
+          "links": [
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/arknights/builds",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Построение отряда",
+          "links": [
+            {
+              "name": "Terra Wiki",
+              "url": "https://arknights.wiki.gg/wiki/Team_building",
+              "lang": "en"
+            },
+            {
+              "name": "Rhodes Field Guide",
+              "url": "https://arknightsguide.com/guides/balanced-squad-building",
+              "lang": "en"
+            }
+          ]
+        }
       ]
     },
     {
@@ -168,6 +377,33 @@
           "name": "PetitPlanets Wiki",
           "url": "https://petitplanets.wiki/guides/petit-planet-tier-list",
           "lang": "en"
+        }
+      ],
+      "guide_groups": [
+        {
+          "name": "Подарки соседям",
+          "links": [
+            {
+              "name": "Tooltip.GG",
+              "url": "https://tooltip.gg/ru/petit-planet/gifts/",
+              "lang": "ru"
+            },
+            {
+              "name": "GamesDB",
+              "url": "https://gamesdb.gg/petit-planet/ru/gifts",
+              "lang": "ru"
+            }
+          ]
+        },
+        {
+          "name": "Рецепты",
+          "links": [
+            {
+              "name": "Tooltip.GG",
+              "url": "https://tooltip.gg/ru/petit-planet/recipes/",
+              "lang": "ru"
+            }
+          ]
         }
       ]
     },
@@ -190,6 +426,38 @@
           "name": "Wotpack",
           "url": "https://wotpack.ru/luchshie-personazhi-silver-palace-tir-list-geroev/",
           "lang": "ru"
+        }
+      ],
+      "guide_groups": [
+        {
+          "name": "Билды",
+          "links": [
+            {
+              "name": "SilverPalace.Guide",
+              "url": "https://silverpalace.guide/guides/builds",
+              "lang": "en"
+            },
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/silver-palace/characters",
+              "lang": "en"
+            }
+          ]
+        },
+        {
+          "name": "Команды",
+          "links": [
+            {
+              "name": "Prydwen",
+              "url": "https://www.prydwen.gg/silver-palace/team-tier-list",
+              "lang": "en"
+            },
+            {
+              "name": "GachaFans",
+              "url": "https://gachafans.com/ru/silver-palace/guides/best-teams-at-launch",
+              "lang": "ru"
+            }
+          ]
         }
       ]
     }

@@ -1,0 +1,34 @@
+
+name: Promo Search Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install search library
+        run: pip install ddgs
+
+      - name: Search promo codes
+        run: |
+          python - <<'PY'
+          from ddgs import DDGS
+
+          query = "Petit Planet актуальные промокоды"
+          results = list(DDGS().text(query, max_results=10))
+
+          if not results:
+              raise RuntimeError("No search results")
+
+          for result in results:
+              print(result.get("title", ""))
+              print(result.get("href", ""))
+              print(result.get("body", ""))
+              print("-" * 50)
+          PY

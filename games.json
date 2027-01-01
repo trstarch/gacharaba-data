@@ -3,47 +3,195 @@
     {
       "game_id": "wuwa",
       "game_name": "Wuthering Waves",
-      "reset_hour_msk": 6
+      "reset_hour_msk": 6,
+      "tier_lists": [
+        {
+          "name": "Prydwen",
+          "url": "https://www.prydwen.gg/wuthering-waves/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/wuwa/tier-lists",
+          "lang": "ru"
+        },
+        {
+          "name": "Mobalytics",
+          "url": "https://mobalytics.gg/wuthering-waves/tier-list",
+          "lang": "en"
+        }
+      ]
     },
     {
       "game_id": "zzz",
       "game_name": "Zenless Zone Zero",
-      "reset_hour_msk": 6
+      "reset_hour_msk": 6,
+      "tier_lists": [
+        {
+          "name": "Prydwen",
+          "url": "https://www.prydwen.gg/zenless/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/zzz/tier-lists",
+          "lang": "ru"
+        },
+        {
+          "name": "Wotpack",
+          "url": "https://wotpack.ru/personazhi-zenless-zone-zero-tir-list-luchshih-geroev/",
+          "lang": "ru"
+        }
+      ]
     },
     {
       "game_id": "endfield",
       "game_name": "Arknights: Endfield",
-      "reset_hour_msk": 12
+      "reset_hour_msk": 12,
+      "tier_lists": [
+        {
+          "name": "Prydwen",
+          "url": "https://www.prydwen.gg/arknights-endfield/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/endfield/tier-lists",
+          "lang": "ru"
+        },
+        {
+          "name": "Wotpack",
+          "url": "https://wotpack.ru/tir-list-personazhey-arknights-endfield-luchshie-geroi/",
+          "lang": "ru"
+        },
+        {
+          "name": "Arknights.GG",
+          "url": "https://www.arknights.gg/endfield/tier-list",
+          "lang": "en"
+        }
+      ]
     },
     {
       "game_id": "genshin",
       "game_name": "Genshin Impact",
-      "reset_hour_msk": 6
+      "reset_hour_msk": 6,
+      "tier_lists": [
+        {
+          "name": "Prydwen",
+          "url": "https://www.prydwen.gg/genshin-impact/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/genshin/tier-lists",
+          "lang": "ru"
+        },
+        {
+          "name": "Wotpack",
+          "url": "https://wotpack.ru/genshin-Impact-top-20-luchshih-Personazhej/",
+          "lang": "ru"
+        }
+      ]
     },
     {
       "game_id": "hsr",
       "game_name": "Honkai: Star Rail",
-      "reset_hour_msk": 6
+      "reset_hour_msk": 6,
+      "tier_lists": [
+        {
+          "name": "Prydwen",
+          "url": "https://www.prydwen.gg/star-rail/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/hsr/tier-lists",
+          "lang": "ru"
+        },
+        {
+          "name": "Wotpack",
+          "url": "https://wotpack.ru/luchshie-personazhi-honkai-star-rail-tir-list-geroev-1-0/",
+          "lang": "ru"
+        }
+      ]
     },
     {
       "game_id": "nte",
       "game_name": "Neverness to Everness",
-      "reset_hour_msk": 7
+      "reset_hour_msk": 7,
+      "tier_lists": [
+        {
+          "name": "Prydwen",
+          "url": "https://www.prydwen.gg/neverness-to-everness/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/nte/tier-lists",
+          "lang": "ru"
+        },
+        {
+          "name": "NTEBuild",
+          "url": "https://www.ntebuild.com/tier-list",
+          "lang": "en"
+        }
+      ]
     },
     {
       "game_id": "arknights",
       "game_name": "Arknights",
-      "reset_hour_msk": 14
+      "reset_hour_msk": 14,
+      "tier_lists": [
+        {
+          "name": "Arknights.GG",
+          "url": "https://www.arknights.gg/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/arknights/tier-lists",
+          "lang": "ru"
+        }
+      ]
     },
     {
       "game_id": "petit-planet",
       "game_name": "Petit Planet",
-      "reset_hour_msk": 8
+      "reset_hour_msk": 8,
+      "tier_lists": [
+        {
+          "name": "Tooltip.GG",
+          "url": "https://tooltip.gg/petit-planet/tier-list/",
+          "lang": "en"
+        },
+        {
+          "name": "PetitPlanets Wiki",
+          "url": "https://petitplanets.wiki/guides/petit-planet-tier-list",
+          "lang": "en"
+        }
+      ]
     },
     {
       "game_id": "silver-palace",
       "game_name": "Silver Palace",
-      "reset_hour_msk": 6
+      "reset_hour_msk": 6,
+      "tier_lists": [
+        {
+          "name": "Prydwen",
+          "url": "https://www.prydwen.gg/silver-palace/tier-list",
+          "lang": "en"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/ru/silver-palace/tier-lists",
+          "lang": "ru"
+        },
+        {
+          "name": "Wotpack",
+          "url": "https://wotpack.ru/luchshie-personazhi-silver-palace-tir-list-geroev/",
+          "lang": "ru"
+        }
+      ]
     }
   ],
   "endgame": [

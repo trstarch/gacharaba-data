@@ -20,15 +20,37 @@ jobs:
           python - <<'PY'
           from ddgs import DDGS
 
-          query = "Petit Planet актуальные промокоды"
-          results = list(DDGS().text(query, max_results=10))
+          queries = [
+              "Petit Planet redeem codes",
+              "Petit Planet актуальные промокоды"
+          ]
 
-          if not results:
-              raise RuntimeError("No search results")
+          found = False
 
-          for result in results:
-              print(result.get("title", ""))
-              print(result.get("href", ""))
-              print(result.get("body", ""))
-              print("-" * 50)
+          for backend in ["bing", "brave", "duckduckgo", "yahoo", "auto"]:
+              for query in queries:
+                  print(f"\nENGINE: {backend}")
+                  print(f"QUERY: {query}")
+
+                  try:
+                      results = list(DDGS(timeout=20).text(
+                          query,
+                          backend=backend,
+                          max_results=5
+                      ))
+
+                      for result in results:
+                          print(result.get("title", ""))
+                          print(result.get("href", ""))
+                          print(result.get("body", ""))
+                          print("-" * 40)
+
+                      if results:
+                          found = True
+
+                  except Exception as e:
+                      print(f"ERROR: {e}")
+
+          if not found:
+              raise RuntimeError("All search engines failed")
           PY

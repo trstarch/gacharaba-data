@@ -1,30 +1,72 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-02T16:47:22.304027+00:00",
+  "updated_at": "2027-01-02T17:43:27.547572+00:00",
   "games": {
     "wuwa": {
       "game_name": "Wuthering Waves",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
         {
           "code": "WUTHERINGGIFT",
           "sources": [
+            "https://beebom.com/wuthering-waves-redeem-codes",
             "https://esports.ru/igrovaya-industriya/articles/promokody-wuthering-waves-2026",
             "https://wotpack.ru/promokody-wuthering-waves-maj-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "CHAPTEROFTHEYEAR",
+          "sources": [
+            "https://wotpack.ru/promokody-wuthering-waves-maj-2024"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "DVME2MOHOQJT",
+          "sources": [
+            "https://beebom.com/wuthering-waves-redeem-codes"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "MECHREADY",
+          "sources": [
+            "https://wotpack.ru/promokody-wuthering-waves-maj-2024"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "NEWFEDERATION",
+          "sources": [
+            "https://wotpack.ru/promokody-wuthering-waves-maj-2024"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
       "sources_found": 14,
-      "sources_recognized": 4,
-      "withheld_conflicts": 8,
+      "sources_recognized": 5,
+      "withheld_conflicts": 5,
       "errors": [
         "https://game8.co/games/Wuthering-Waves/archives/453149: Document is empty",
+        "https://cyber.sports.ru/games/blogs/3127145.html: Exceeded 30 redirects.",
         "https://www.ldshop.gg/ru/blog/wuthering-waves/wuthering-waves-code-ru.html: 403 Client Error: Forbidden for url: https://www.ldshop.gg/ru/blog/wuthering-waves/wuthering-waves-code-ru.html",
         "https://www.prydwen.gg/wuthering-waves/codes: 403 Client Error: Forbidden for url: https://www.prydwen.gg/wuthering-waves/codes",
         "https://wutheringwaves.fandom.com/wiki/Redemption_Code: 403 Client Error: Forbidden for url: https://wutheringwaves.fandom.com/wiki/Redemption_Code",
@@ -33,91 +75,80 @@
     },
     "zzz": {
       "game_name": "Zenless Zone Zero",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
         {
           "code": "ZENLESSGIFT",
           "sources": [
             "https://beebom.com/zenless-zone-zero-codes",
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero",
             "https://esports.ru/igrovaya-industriya/articles/promokody-zenless-zone-zero-2026",
+            "https://gamesror.com/games/zenless-zone-zero-active-redemption-codes-list",
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "HOLLOWRUN34",
           "sources": [
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero",
             "https://esports.ru/igrovaya-industriya/articles/promokody-zenless-zone-zero-2026",
+            "https://gamesror.com/games/zenless-zone-zero-active-redemption-codes-list",
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "INKSHIFT34",
           "sources": [
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero",
             "https://esports.ru/igrovaya-industriya/articles/promokody-zenless-zone-zero-2026",
+            "https://gamesror.com/games/zenless-zone-zero-active-redemption-codes-list",
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "LEVELUP34",
           "sources": [
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero",
             "https://esports.ru/igrovaya-industriya/articles/promokody-zenless-zone-zero-2026",
+            "https://gamesror.com/games/zenless-zone-zero-active-redemption-codes-list",
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "ZZZ34SUNBRINGER",
           "sources": [
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero",
             "https://esports.ru/igrovaya-industriya/articles/promokody-zenless-zone-zero-2026",
+            "https://gamesror.com/games/zenless-zone-zero-active-redemption-codes-list",
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "ZZZHSRCOLLAB",
           "sources": [
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero",
             "https://esports.ru/igrovaya-industriya/articles/promokody-zenless-zone-zero-2026",
+            "https://gamesror.com/games/zenless-zone-zero-active-redemption-codes-list",
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "RETURN2ZZZ",
-          "sources": [
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero",
-            "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -128,7 +159,7 @@
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -138,17 +169,17 @@
             "https://beebom.com/zenless-zone-zero-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
-          "code": "SEASUNBRINGER",
+          "code": "RETURN2ZZZ",
           "sources": [
-            "https://crunchnplay.ru/article/promokody-zenless-zone-zero"
+            "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -158,7 +189,7 @@
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -168,38 +199,40 @@
             "https://wotpack.ru/promokody-zenless-zone-zero-na-ijul-2024"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
-      "sources_found": 11,
-      "sources_recognized": 5,
-      "withheld_conflicts": 13,
+      "sources_found": 12,
+      "sources_recognized": 4,
+      "withheld_conflicts": 4,
       "errors": [
+        "auto: No results found.",
         "https://game8.co/games/Zenless-Zone-Zero/archives/435683: Document is empty",
-        "https://sport24.ru/cybersport/news-909530-promokody-zenless-zone-zero-yanvar-2027-goda-poshagovyy-gayd: 401 Client Error: Unauthorized for url: https://sport24.ru/cybersport/news-909530-promokody-zenless-zone-zero-yanvar-2027-goda-poshagovyy-gayd",
         "https://www.prydwen.gg/zenless/codes: 403 Client Error: Forbidden for url: https://www.prydwen.gg/zenless/codes",
-        "https://www.icy-veins.com/zenless-zone-zero/redemption-codes: 403 Client Error: Forbidden for url: https://www.icy-veins.com/zenless-zone-zero/redemption-codes"
+        "https://cyber.sports.ru/games/blogs/3042231.html: Exceeded 30 redirects.",
+        "https://sport24.ru/cybersport/news-909530-promokody-zenless-zone-zero-yanvar-2027-goda-poshagovyy-gayd: 401 Client Error: Unauthorized for url: https://sport24.ru/cybersport/news-909530-promokody-zenless-zone-zero-yanvar-2027-goda-poshagovyy-gayd",
+        "https://www.icy-veins.com/zenless-zone-zero/redemption-codes: 403 Client Error: Forbidden for url: https://www.icy-veins.com/zenless-zone-zero/redemption-codes",
+        "https://zenless-zone-zero.fandom.com/wiki/Redemption_Code: 403 Client Error: Forbidden for url: https://zenless-zone-zero.fandom.com/wiki/Redemption_Code"
       ]
     },
     "endfield": {
       "game_name": "Arknights: Endfield",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
         {
           "code": "ENDFIELDGIFT",
           "sources": [
             "https://beebom.com/arknights-endfield-codes",
-            "https://endfield.gg/arknights-endfield-codes",
             "https://esports.ru/igrovaya-industriya/articles/promokody-arknights-endfield-2026",
             "https://wotpack.ru/promokody-arknights-endfield",
             "https://www.bluestacks.com/ru/blog/redeem-codes/arknights-endfield-redeem-codes-ru.html"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -207,12 +240,11 @@
           "code": "ZAU2SYXHWX5L4ZH",
           "sources": [
             "https://beebom.com/arknights-endfield-codes",
-            "https://endfield.gg/arknights-endfield-codes",
             "https://esports.ru/igrovaya-industriya/articles/promokody-arknights-endfield-2026",
             "https://wotpack.ru/promokody-arknights-endfield"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -223,7 +255,7 @@
             "https://wotpack.ru/promokody-arknights-endfield"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -234,49 +266,61 @@
             "https://wotpack.ru/promokody-arknights-endfield"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
-      "sources_found": 11,
+      "sources_found": 12,
       "sources_recognized": 5,
       "withheld_conflicts": 3,
       "errors": [
         "auto: No results found.",
-        "brave: No results found.",
         "https://game8.co/games/Arknights-Endfield/archives/571509: Document is empty",
         "https://escorenews.com/ru/article/79953-aktualnye-promokody-arknights-endfield-na-yanvar-2027-vse-kody-s-nagradami: 403 Client Error: Forbidden for url: https://escorenews.com/ru/article/79953-aktualnye-promokody-arknights-endfield-na-yanvar-2027-vse-kody-s-nagradami",
         "https://www.prydwen.gg/arknights-endfield/codes: 403 Client Error: Forbidden for url: https://www.prydwen.gg/arknights-endfield/codes",
+        "https://game8.co/games/Arknights-Endfield/archives/629847: Document is empty",
         "https://www.polygon.com/arknights-endfield-codes-redeem-how-to: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-        "https://game8.co/games/Arknights-Endfield/archives/601880: Document is empty"
+        "https://www.icy-veins.com/arknights-endfield/redemption-codes: 403 Client Error: Forbidden for url: https://www.icy-veins.com/arknights-endfield/redemption-codes"
       ]
     },
     "genshin": {
       "game_name": "Genshin Impact",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
         {
           "code": "ANASTASYA",
           "sources": [
+            "https://esports.ru/genshin-impact/articles/promokody-genshin-impact-2026",
             "https://www.inferse.com/870980/genshin-impact-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
-          "code": "BDDXLL2RKD9S",
+          "code": "GENSHINGIFT",
           "sources": [
-            "https://www.inferse.com/870980/genshin-impact-codes"
+            "https://hi-tech.mail.ru/news/126300-kody-dlya-genshin-impact",
+            "https://wotpack.ru/genshin-impact-promokody-na-nojabr-2020-goda"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": "2027-02-12T23:59:59+00:00",
-          "expiry_day_only": true
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "AMONGSNEZHNAYA",
+          "sources": [
+            "https://wotpack.ru/genshin-impact-promokody-na-nojabr-2020-goda"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
         },
         {
           "code": "CDOF4X83H7X2",
@@ -284,7 +328,27 @@
             "https://www.inferse.com/870980/genshin-impact-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "EPIC2026",
+          "sources": [
+            "https://wotpack.ru/genshin-impact-promokody-na-nojabr-2020-goda"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "GENSHIN2026RADIO",
+          "sources": [
+            "https://wotpack.ru/genshin-impact-promokody-na-nojabr-2020-goda"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -294,7 +358,7 @@
             "https://www.inferse.com/870980/genshin-impact-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -304,7 +368,7 @@
             "https://www.inferse.com/870980/genshin-impact-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -314,37 +378,27 @@
             "https://www.inferse.com/870980/genshin-impact-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
-          "code": "GS73XOQOTQ",
+          "code": "NEEIJB764CA3",
           "sources": [
-            "https://www.inferse.com/870980/genshin-impact-codes"
+            "https://esports.ru/genshin-impact/articles/promokody-genshin-impact-2026"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
-          "code": "POYMANSXF877",
+          "code": "OIKNU9V82C8X",
           "sources": [
-            "https://www.inferse.com/870980/genshin-impact-codes"
+            "https://wotpack.ru/genshin-impact-promokody-na-nojabr-2020-goda"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "ULBBS93Q1I7R",
-          "sources": [
-            "https://www.inferse.com/870980/genshin-impact-codes"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -354,180 +408,148 @@
             "https://www.inferse.com/870980/genshin-impact-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-12T23:59:59+00:00",
           "expiry_day_only": true
         }
       ],
-      "sources_found": 7,
-      "sources_recognized": 1,
-      "withheld_conflicts": 0,
+      "sources_found": 13,
+      "sources_recognized": 4,
+      "withheld_conflicts": 7,
       "errors": [
-        "auto: No results found.",
-        "brave: No results found.",
-        "yahoo: No results found.",
         "https://game8.co/games/Genshin-Impact/archives/304759: Document is empty",
         "https://dotesports.com/genshin-impact/guides/genshin-impact-codes: 403 Client Error: Forbidden for url: https://dotesports.com/genshin-impact/guides/genshin-impact-codes",
         "https://game8.co/games/Genshin-Impact/archives/642585: Document is empty",
-        "https://genshin.im/codes: 429 Client Error: Too Many Requests for url: https://genshin.im/codes"
+        "https://genshin.im/codes: 429 Client Error: Too Many Requests for url: https://genshin.im/codes",
+        "https://www.icy-veins.com/genshin-impact/redemption-codes: 403 Client Error: Forbidden for url: https://www.icy-veins.com/genshin-impact/redemption-codes"
       ]
     },
     "hsr": {
       "game_name": "Honkai: Star Rail",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
         {
-          "code": "2026HYFXOXO",
-          "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "4TKSX77Y58QK",
-          "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "5S6ZHRWTDNJB",
-          "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "7B4VU9SSYEVTNEW",
-          "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "CREATIONNYMPH",
-          "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
           "code": "FAREWELL",
           "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
+            "https://esports.ru/igrovaya-industriya/articles/promokody-honkai-star-rail-2026",
+            "https://landofgames.ru/articles/guides/22959-promokody-honkai-star-rail-aprel-2023.html",
+            "https://wotpack.ru/promokody-honkai-star-rail-na-aprel-2023"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "IFYOUAREREADINGTHIS",
           "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
+            "https://esports.ru/igrovaya-industriya/articles/promokody-honkai-star-rail-2026",
+            "https://landofgames.ru/articles/guides/22959-promokody-honkai-star-rail-aprel-2023.html",
+            "https://wotpack.ru/promokody-honkai-star-rail-na-aprel-2023"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "OMEGA",
           "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
+            "https://esports.ru/igrovaya-industriya/articles/promokody-honkai-star-rail-2026",
+            "https://landofgames.ru/articles/guides/22959-promokody-honkai-star-rail-aprel-2023.html",
+            "https://wotpack.ru/promokody-honkai-star-rail-na-aprel-2023"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
-          "code": "REDVELVETFR1",
+          "code": "CREATIONNYMPH",
           "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
+            "https://landofgames.ru/articles/guides/22959-promokody-honkai-star-rail-aprel-2023.html",
+            "https://wotpack.ru/promokody-honkai-star-rail-na-aprel-2023"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
         {
           "code": "STARRAILGIFT",
           "sources": [
-            "https://www.dexerto.com/honkai-star-rail/hsr-codes-3333843"
+            "https://landofgames.ru/articles/guides/22959-promokody-honkai-star-rail-aprel-2023.html",
+            "https://wotpack.ru/promokody-honkai-star-rail-na-aprel-2023"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "STARRAILZZZERO",
+          "sources": [
+            "https://landofgames.ru/articles/guides/22959-promokody-honkai-star-rail-aprel-2023.html",
+            "https://wotpack.ru/promokody-honkai-star-rail-na-aprel-2023"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
-      "sources_found": 5,
-      "sources_recognized": 1,
-      "withheld_conflicts": 0,
+      "sources_found": 6,
+      "sources_recognized": 4,
+      "withheld_conflicts": 4,
       "errors": [
         "auto: No results found.",
         "brave: No results found.",
+        "auto: No results found.",
+        "brave: No results found.",
         "yahoo: No results found.",
-        "https://game8.co/games/Honkai-Star-Rail/archives/410296: Document is empty",
-        "https://www.prydwen.gg/star-rail/codes: 403 Client Error: Forbidden for url: https://www.prydwen.gg/star-rail/codes",
-        "https://www.icy-veins.com/honkai-star-rail/redemption-codes: 403 Client Error: Forbidden for url: https://www.icy-veins.com/honkai-star-rail/redemption-codes",
-        "https://honkai-star-rail.fandom.com/wiki/Redemption_Code: 403 Client Error: Forbidden for url: https://honkai-star-rail.fandom.com/wiki/Redemption_Code"
+        "https://game8.co/games/Honkai-Star-Rail/archives/410296: Document is empty"
       ]
     },
     "nte": {
       "game_name": "Neverness to Everness",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
+        {
+          "code": "COMEBACK",
+          "sources": [
+            "https://beebom.com/neverness-to-everness-codes",
+            "https://esports.ru/igrovaya-industriya/articles/promokody-nte-neverness-to-everness-2026",
+            "https://wotpack.ru/promokody-nte-neverness-to-everness-na-aprel-2026"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "NTEGIFT",
+          "sources": [
+            "https://beebom.com/neverness-to-everness-codes",
+            "https://wotpack.ru/promokody-nte-neverness-to-everness-na-aprel-2026",
+            "https://www.bluestacks.com/ru/blog/redeem-codes/nte-neverness-to-everness-redeem-codes-ru.html"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
         {
           "code": "WINTERGIFTNTE",
           "sources": [
             "https://esports.ru/igrovaya-industriya/articles/promokody-nte-neverness-to-everness-2026",
-            "https://wotpack.ru/promokody-nte-neverness-to-everness-na-aprel-2026",
-            "https://www.thegeeksclub.com/neverness-to-everness-codes"
+            "https://wotpack.ru/promokody-nte-neverness-to-everness-na-aprel-2026"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "MIRTH",
-          "sources": [
-            "https://wotpack.ru/promokody-nte-neverness-to-everness-na-aprel-2026",
-            "https://www.thegeeksclub.com/neverness-to-everness-codes"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "04980102FKGOVNS",
-          "sources": [
-            "https://www.thegeeksclub.com/neverness-to-everness-codes"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -537,26 +559,36 @@
             "https://beebom.com/neverness-to-everness-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
+          "expires_at": null,
+          "expiry_day_only": false
+        },
+        {
+          "code": "MIRTH",
+          "sources": [
+            "https://wotpack.ru/promokody-nte-neverness-to-everness-na-aprel-2026"
+          ],
+          "status": "listed",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
-      "sources_found": 11,
-      "sources_recognized": 6,
-      "withheld_conflicts": 25,
+      "sources_found": 9,
+      "sources_recognized": 4,
+      "withheld_conflicts": 20,
       "errors": [
         "https://game8.co/games/Neverness-to-Everness/archives/593718: Document is empty",
+        "https://www.prydwen.gg/neverness-to-everness/codes: 403 Client Error: Forbidden for url: https://www.prydwen.gg/neverness-to-everness/codes",
         "https://escorenews.com/ru/article/77846-promokody-dlya-nte-neverness-to-everness-na-yanvar-2027-monety-annulit-spravochniki: 403 Client Error: Forbidden for url: https://escorenews.com/ru/article/77846-promokody-dlya-nte-neverness-to-everness-na-yanvar-2027-monety-annulit-spravochniki",
         "https://www.icy-veins.com/neverness-to-everness/redemption-codes: 403 Client Error: Forbidden for url: https://www.icy-veins.com/neverness-to-everness/redemption-codes",
-        "https://www.polygon.com/neverness-to-everness-codes-list-redeem-how-to: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-        "https://www.prydwen.gg/neverness-to-everness/codes: 403 Client Error: Forbidden for url: https://www.prydwen.gg/neverness-to-everness/codes"
+        "https://www.polygon.com/neverness-to-everness-codes-list-redeem-how-to: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
       ]
     },
     "arknights": {
       "game_name": "Arknights",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
         {
@@ -565,37 +597,7 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "ENDFIELD4PC",
-          "sources": [
-            "https://www.bluestacks.com/blog/redeem-codes/arknights-redeem-codes-en.html"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "ENDFIELDGIFT",
-          "sources": [
-            "https://www.bluestacks.com/blog/redeem-codes/arknights-redeem-codes-en.html"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "ENDFIELDSTEAM",
-          "sources": [
-            "https://www.bluestacks.com/blog/redeem-codes/arknights-redeem-codes-en.html"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -605,7 +607,7 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -615,7 +617,7 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -625,7 +627,7 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -635,7 +637,7 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -645,7 +647,7 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -655,7 +657,7 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -665,34 +667,24 @@
             "https://progamepilot.com/arknights-codes"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
-          "expires_at": null,
-          "expiry_day_only": false
-        },
-        {
-          "code": "ZAU2SYXHWX5L4ZH",
-          "sources": [
-            "https://www.bluestacks.com/blog/redeem-codes/arknights-redeem-codes-en.html"
-          ],
-          "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
-      "sources_found": 6,
-      "sources_recognized": 2,
+      "sources_found": 2,
+      "sources_recognized": 1,
       "withheld_conflicts": 0,
       "errors": [
         "auto: No results found.",
         "brave: No results found.",
-        "https://progameguides.com/arknights/arknights-codes: 403 Client Error: Forbidden for url: https://progameguides.com/arknights/arknights-codes"
+        "yahoo: No results found."
       ]
     },
     "petit-planet": {
       "game_name": "Petit Planet",
-      "updated_at": "2027-01-02T16:47:22.304027+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
       "status": "ok",
       "codes": [
         {
@@ -704,7 +696,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-24T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -717,7 +709,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-01-03T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -730,7 +722,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -743,7 +735,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-24T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -756,7 +748,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-24T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -768,7 +760,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-14T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -780,7 +772,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -792,7 +784,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-24T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -804,7 +796,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-24T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -816,7 +808,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-03-31T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -828,7 +820,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-01-05T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -839,7 +831,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -850,7 +842,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": "2027-02-24T23:59:59+00:00",
           "expiry_day_only": true
         },
@@ -861,7 +853,7 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -872,27 +864,27 @@
             "https://wotpack.ru/promokody-petit-planet"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T16:47:22.304027+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
-      "sources_found": 11,
+      "sources_found": 13,
       "sources_recognized": 6,
       "withheld_conflicts": 4,
       "errors": [
         "https://game8.co/games/Petit-Planet/archives/636577: Document is empty",
         "https://www.ign.com/wikis/petit-planet/All_Petit_Planet_Codes_for_Free_Rewards: 403 Client Error: Forbidden for url: https://www.ign.com/wikis/petit-planet/All_Petit_Planet_Codes_for_Free_Rewards",
         "https://www.polygon.com/petit-planet-codes-list-redeem-how-to: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-        "https://progameguides.com/codes/petit-planet-codes: 403 Client Error: Forbidden for url: https://progameguides.com/codes/petit-planet-codes",
-        "https://screenrant.com/petit-planet-all-active-codes: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        "https://screenrant.com/petit-planet-all-active-codes: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+        "https://progameguides.com/codes/petit-planet-codes: 403 Client Error: Forbidden for url: https://progameguides.com/codes/petit-planet-codes"
       ]
     },
     "silver-palace": {
       "game_name": "Silver Palace",
-      "updated_at": "2027-01-02T15:44:27.608319+00:00",
-      "checked_at": "2027-01-02T16:47:22.304027+00:00",
-      "status": "stale",
+      "updated_at": "2027-01-02T17:43:27.547572+00:00",
+      "checked_at": "2027-01-02T17:43:27.547572+00:00",
+      "status": "ok",
       "codes": [
         {
           "code": "SILVERGIFT",
@@ -903,7 +895,7 @@
             "https://wotpack.ru/promokody-silver-palace-na-dekabr-2026"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T15:44:27.608319+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -916,7 +908,7 @@
             "https://wotpack.ru/promokody-silver-palace-na-dekabr-2026"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T15:44:27.608319+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -929,7 +921,7 @@
             "https://wotpack.ru/promokody-silver-palace-na-dekabr-2026"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T15:44:27.608319+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -942,7 +934,7 @@
             "https://wotpack.ru/promokody-silver-palace-na-dekabr-2026"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T15:44:27.608319+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         },
@@ -954,18 +946,16 @@
             "https://wotpack.ru/promokody-silver-palace-na-dekabr-2026"
           ],
           "status": "listed",
-          "last_seen": "2027-01-02T15:44:27.608319+00:00",
+          "last_seen": "2027-01-02T17:43:27.547572+00:00",
           "expires_at": null,
           "expiry_day_only": false
         }
       ],
-      "sources_found": 7,
-      "sources_recognized": 1,
-      "withheld_conflicts": 0,
+      "sources_found": 13,
+      "sources_recognized": 6,
+      "withheld_conflicts": 1,
       "errors": [
         "auto: No results found.",
-        "brave: No results found.",
-        "yahoo: No results found.",
         "https://game8.co/games/Silver-Palace/archives/642430: Document is empty",
         "https://www.icy-veins.com/silver-palace/redemption-codes: 403 Client Error: Forbidden for url: https://www.icy-veins.com/silver-palace/redemption-codes",
         "https://progameguides.com/codes/silver-palace-codes: 403 Client Error: Forbidden for url: https://progameguides.com/codes/silver-palace-codes",
